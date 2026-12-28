@@ -1,0 +1,1 @@
+export async function api(path,options={}){const res=await fetch('/api'+path,{headers:{'Content-Type':'application/json'},...options});if(!res.ok){let message;try{const body=await res.json();message=body.detail||body.message||body.error}catch{}throw new Error(message||`Request failed: HTTP ${res.status}`)}if(res.status===204)return null;return res.json()}

@@ -1,0 +1,118 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for App.jsx</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="prettify.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="index.html">All files</a> App.jsx</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>11/11</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">91.3% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>42/46</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">87.5% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>14/16</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>11/11</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">59x</span>
+<span class="cline-any cline-yes">59x</span>
+<span class="cline-any cline-yes">59x</span>
+<span class="cline-any cline-yes">59x</span>
+<span class="cline-any cline-yes">59x</span>
+<span class="cline-any cline-yes">59x</span>
+<span class="cline-any cline-yes">59x</span>
+<span class="cline-any cline-yes">59x</span>
+<span class="cline-any cline-yes">59x</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React,{useEffect,useState} from 'react';import{api}from './api';
+const blank={projectName:'',title:'',description:'',status:'IN_PROGRESS',pendingWork:'',knownIssues:''};
+export default function App(){const [list,setList]=useState([]),[form,setForm]=useState(blank),[selected,setSelected]=useState(null),[editing,setEditing]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+const refresh=async()=&gt;{setList(await api('/handovers'))};useEffect(()=&gt;{refresh().catch(e=&gt;setError(e.message))},[]);
+const run=async(fn)=&gt;{setBusy(true);setError('');try{await fn()}catch(e){setError(e.message)}finally{setBusy(false)}};
+const save=(e)=&gt;{e.preventDefault();run(async()=&gt;{const h=await api(editing?`/handovers/${editing}`:'/handovers',{method:editing?'PUT':'POST',body:JSON.stringify(form)});setSelected(h);setEditing(null);setForm(blank);await refresh()})};
+const pick=id=&gt;run(async()=&gt;setSelected(await api(`/handovers/${id}`)));
+const remove=id=&gt;run(async()=&gt;{await api(`/handovers/${id}`,{method:'DELETE'});if(<span class="branch-0 cbranch-no" title="branch not covered" >selected?.id===i</span>d)<span class="branch-0 cbranch-no" title="branch not covered" >setSelected(null);a</span>wait refresh()});
+const generate=()=&gt;run(async()=&gt;{await api(`/handovers/${selected.id}/generate-checklist`,{method:'POST'});setSelected(await api(`/handovers/${selected.id}`));await refresh()});
+const toggle=(item)=&gt;run(async()=&gt;{await api(`/checklist-items/${item.id}`,{method:'PATCH',body:JSON.stringify({done:!item.done})});setSelected(await api(`/handovers/${selected.id}`))});
+return &lt;main&gt;&lt;header&gt;&lt;h1&gt;DevHandoff AI&lt;/h1&gt;&lt;p&gt;Developer handover tracker with a real hosted AI checklist generator&lt;/p&gt;&lt;/header&gt;{error&amp;&amp;&lt;div role="alert" className="error"&gt;{error}&lt;/div&gt;}&lt;section&gt;&lt;h2&gt;{editing?'Edit handover':'New handover'}&lt;/h2&gt;&lt;form onSubmit={save}&gt;{['projectName','title','description','pendingWork','knownIssues'].map(k=&gt;&lt;label key={k}&gt;{k.replace(/[A-Z]/g,c=&gt;' '+c).replace(/^./,c=&gt;c.toUpperCase())}{k==='description'?&lt;textarea required value={form[k]} onChange={e=&gt;setForm({...form,[k]:e.target.value})}/&gt;:&lt;input required={['projectName','title'].includes(k)} value={form[k]} onChange={e=&gt;setForm({...form,[k]:e.target.value})}/&gt;}&lt;/label&gt;)}&lt;label&gt;Status&lt;select value={form.status} onChange={<span class="fstat-no" title="function not covered" >e=&gt;setForm({...form,status:e.target.value})}&gt;&lt;</span>option&gt;IN_PROGRESS&lt;/option&gt;&lt;option&gt;BLOCKED&lt;/option&gt;&lt;option&gt;DONE&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;button disabled={busy}&gt;Save handover&lt;/button&gt;{editing&amp;&amp;&lt;button type="button" onClick={<span class="fstat-no" title="function not covered" >()=&gt;{setEditing(null);setForm(blank)}}&gt;C</span>ancel&lt;/button&gt;}&lt;/form&gt;&lt;/section&gt;&lt;section&gt;&lt;h2&gt;Handovers ({list.length})&lt;/h2&gt;{list.map(h=&gt;&lt;article key={h.id}&gt;&lt;strong&gt;{h.projectName}: {h.title}&lt;/strong&gt; &lt;small&gt;{h.status}&lt;/small&gt;&lt;div&gt;&lt;button onClick={()=&gt;pick(h.id)}&gt;View&lt;/button&gt;&lt;button onClick={()=&gt;{setEditing(h.id);setForm({projectName:h.projectName,title:h.title,description:h.description,status:h.status,pendingWork:h.<span class="branch-0 cbranch-no" title="branch not covered" >pendingWork||'',k</span>nownIssues:h.<span class="branch-0 cbranch-no" title="branch not covered" >knownIssues||''}</span>)}}&gt;Edit&lt;/button&gt;&lt;button onClick={()=&gt;remove(h.id)}&gt;Delete&lt;/button&gt;&lt;/div&gt;&lt;/article&gt;)}&lt;/section&gt;{selected&amp;&amp;&lt;section&gt;&lt;h2&gt;{selected.title}: checklist&lt;/h2&gt;&lt;p&gt;{selected.description}&lt;/p&gt;&lt;button disabled={busy} onClick={generate}&gt;Generate AI checklist (Groq)&lt;/button&gt;&lt;p&gt;&lt;small&gt;Requires backend GROQ_API_KEY; may be rate-limited.&lt;/small&gt;&lt;/p&gt;{(selected.checklist||[]).map(item=&gt;&lt;label className="check" key={item.id}&gt;&lt;input type="checkbox" checked={item.done} onChange={()=&gt;toggle(item)}/&gt;{item.text}&lt;/label&gt;)}&lt;/section&gt;}&lt;/main&gt;}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-28T14:11:18.079Z
+            </div>
+        <script src="prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="sorter.js"></script>
+        <script src="block-navigation.js"></script>
+    </body>
+</html>
+    
