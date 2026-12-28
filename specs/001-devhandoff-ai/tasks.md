@@ -1,0 +1,13 @@
+# Implementation Tasks
+- [x] T01 Specification and architecture artifacts authored.
+- [x] T02 Spring Boot project, H2 entities/repository and CRUD endpoints authored.
+- [x] T03 Groq adapter and checklist generation endpoint authored.
+- [x] T04 React create/list/checklist UI authored.
+- [x] T05 JUnit tests and JaCoCo gate authored.
+- [ ] T06 Execute `mvn clean verify`, confirm >=85% measured line coverage and fix gaps.
+- [ ] T07 Execute frontend `npm test` and `npm run build`.
+- [ ] T08 Run end-to-end Groq call with approved key and confirm persisted items.
+- [ ] T09 Record evidence and demo video.
+- [ ] T10 Add GroqClientTest covering all HTTP status/exception paths.
+- [ ] T11 Add App.jsx Vitest component tests.
+- [ ] T12 Update SPEC_CHANGELOG.md with I05 iteration.
